@@ -349,10 +349,12 @@ class Worker:
             self._fail(future.job_id)
 
     def handle_sigterm(self, signal, frame):
+        self.log.info('Received SIGTERM, initializing shutdown')
         raise KeyboardInterrupt
 
     def handle_sigint(self, signal, frame):
         # stop fetching new jobs immediately, before the shutdown is processed
+        self.log.info('Received SIGINT, going into quiet mode')
         self.is_quiet = True
 
     @property
