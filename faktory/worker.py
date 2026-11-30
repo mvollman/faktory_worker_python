@@ -1,5 +1,4 @@
 import logging
-import os
 import signal
 import socketserver
 import sys
@@ -65,8 +64,6 @@ class Worker:
         self.concurrency = kwargs.pop("concurrency", 1)
         self.disconnect_wait = kwargs.pop("disconnect_wait", 15)
         self.log = kwargs.pop("log", logging.getLogger("faktory.worker"))
-        log_level = os.getenv("LOG_LEVEL", "INFO").upper()
-        self.log.setLevel(log_level)
 
         self._queues = kwargs.pop(
             "queues",

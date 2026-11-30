@@ -63,8 +63,6 @@ class Connection:
         self.socket = None
 
         self.log = log or logging.getLogger(name="faktory.connection")
-        log_level = os.getenv("LOG_LEVEL", "INFO").upper()
-        self.log.setLevel(log_level)
 
     def connect(self, worker_id=None) -> bool:
         self.log.info("Connecting to {}:{}".format(self.host, self.port))
