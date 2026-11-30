@@ -392,7 +392,10 @@ class Worker:
         :rtype:
         """
         self.log.debug("Sending heartbeat for worker {}".format(self.worker_id))
-        self.faktory.reply("BEAT", {"wid": self.worker_id})
+        if self.is_quiet:
+            self.faktory.reply("BEAT", {"wid": self.worker_id, "current_state": "quiet"})
+        else:
+            self.faktory.reply("BEAT", {"wid": self.worker_id})
         ok = next(self.faktory.get_message())
         if "state" in ok:
             if "quiet" in ok:
