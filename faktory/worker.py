@@ -87,6 +87,7 @@ class Worker:
         self._executor = None
 
         signal.signal(signal.SIGTERM, self.handle_sigterm)
+        signal.signal(signal.SIGINT, self.handle_sigint)
 
         if "labels" not in kwargs:
             kwargs["labels"] = ["python"]
@@ -349,6 +350,10 @@ class Worker:
 
     def handle_sigterm(self, signal, frame):
         raise KeyboardInterrupt
+
+    def handle_sigint(self, signal, frame):
+        # stop fetching new jobs immediately, before the shutdown is processed
+        self.is_quiet = True
 
     @property
     def should_fetch_job(self) -> bool:
